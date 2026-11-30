@@ -46,7 +46,7 @@ The agent picks the matching skill, runs it and answers from the report. You can
 | Every skill in every agent, no questions (scripts, CI, agents) | `npx skills add socialcrawl/workflows --skill '*' --agent '*' -g -y` |
 | One skill | `npx skills add socialcrawl/workflows --skill socialcrawl-viral` |
 | This project only, not your whole machine | `npx -y socialcrawl@latest init --project` |
-| The Claude Code plugin | `/plugin marketplace add socialcrawl/workflows`<br>`/plugin install socialcrawl-workflows@socialcrawl-workflows` |
+| The Claude Code plugin | `/plugin install socialcrawl-workflows --marketplace socialcrawl/workflows`<br>Before Claude Code 2.1.275: `/plugin marketplace add socialcrawl/workflows`, then `/plugin install socialcrawl-workflows@socialcrawl-workflows` |
 | The newest versions | `npx skills update` |
 
 Installed without `init`, a skill signs you in on its first run. It asks for your email and sends a link and a 6-digit code. It never asks you to paste a key into the chat.
