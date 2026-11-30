@@ -1,132 +1,175 @@
 <div align="center">
-  <img src="https://www.socialcrawl.dev/images/logo.png" alt="SocialCrawl" height="90">
+  <img src="https://www.socialcrawl.dev/images/logo.png" alt="SocialCrawl" height="80">
 
-  <h3>SocialCrawl Workflows</h3>
-  <p>Ask your agent what went viral, what people say about a brand, or how a competitor's posts do. It reads the posts and hands back a finished report with the raw data.</p>
+  <h1>SocialCrawl Workflows</h1>
 
-  <a href="https://github.com/socialcrawl/workflows/actions/workflows/check.yml"><img src="https://github.com/socialcrawl/workflows/actions/workflows/check.yml/badge.svg" alt="check"></a>
-  <a href="LICENSE"><img src="https://img.shields.io/github/license/socialcrawl/workflows" alt="MIT licence"></a>
+  <p><b>Social media research skills for your coding agent.</b><br>
+  Ask what went viral, what people say about a brand, or how a competitor grows. Get back a finished report and every row of data behind it.</p>
+
+  <p>
+    <a href="https://www.npmjs.com/package/socialcrawl"><img src="https://img.shields.io/npm/v/socialcrawl?label=socialcrawl&color=ffd600&labelColor=000000" alt="npm version"></a>
+    <a href="https://github.com/socialcrawl/workflows/actions/workflows/check.yml"><img src="https://github.com/socialcrawl/workflows/actions/workflows/check.yml/badge.svg" alt="check"></a>
+    <a href="LICENSE"><img src="https://img.shields.io/github/license/socialcrawl/workflows?color=000000" alt="MIT licence"></a>
+  </p>
+
+  <p>
+    <a href="#get-started">Get started</a> ·
+    <a href="#skills">Skills</a> ·
+    <a href="#example-runs">Example runs</a> ·
+    <a href="https://www.socialcrawl.dev/docs">Docs</a> ·
+    <a href="https://github.com/socialcrawl/cli">CLI</a>
+  </p>
+
+  <img src="assets/hero.png" width="860" alt="An agent is asked what went viral about AI coding tools this week. In front, the social-viral report it wrote: 104 posts read, 11 that broke out at 3 times or more their author's usual reach, on 5 of 6 platforms, for 61 credits. Behind it, a competitor-research report and a social-teardown report.">
 </div>
 
----
+## Get started
 
 ```bash
-npx skills add socialcrawl/workflows
+npx -y socialcrawl@latest init
 ```
 
-Then ask your agent "what went viral about AI coding tools this week?". If you have no SocialCrawl key yet, the first run signs you in by email. A new account gets 100 free credits, no card, and every default run below fits inside them.
+This signs you in, with 100 free credits and no card, then installs all 14 skills into every agent it finds on your machine: Claude Code, Cursor, Codex, Gemini CLI and GitHub Copilot. Restart your agent, then ask it something:
 
-## Skills
+```text
+what went viral about AI coding tools this week?
+```
 
-Each skill runs one command of the [SocialCrawl CLI](https://github.com/socialcrawl/cli).
+The agent picks the matching skill, runs it and answers from the report. You can also name a skill: `/socialcrawl-viral AI coding tools`.
 
-| Skill | Command | Give it | Get back | Default run, measured |
-| --- | --- | --- | --- | --- |
-| [`socialcrawl-workflows`](skills/socialcrawl-workflows/) | the one it picks | a question in plain words | the right skill below, run for you | the run it picks |
-| [`socialcrawl-viral`](skills/socialcrawl-viral/) | `social-viral` | a topic | the posts that broke out this week on X, TikTok, Instagram, YouTube, Reddit and LinkedIn, each against its author's earlier posts | 61 credits |
-| [`socialcrawl-pulse`](skills/socialcrawl-pulse/) | `social-pulse` | a brand or topic | what changed this week against the week before: on-topic posts, sentiment, questions, complaints, and the posts breaking out | 43 credits |
-| [`socialcrawl-presence`](skills/socialcrawl-presence/) | `social-presence` | a brand's or public figure's name, and its website | its accounts on six platforms, each confirmed by a link or marked as not confirmed, with how active each is | 23 credits |
-| [`socialcrawl-tiktok-marketing`](skills/socialcrawl-tiktok-marketing/) | `tiktok-marketing` | a keyword | the TikTok videos breaking out on it against their creators' earlier videos, with their lengths, hooks, sounds and what the comments ask | 38 credits |
-| [`socialcrawl-instagram-marketing`](skills/socialcrawl-instagram-marketing/) | `instagram-marketing` | a keyword | the Instagram reels breaking out on it against their creators' earlier reels, with their lengths, hooks and what the comments ask | 39 credits |
-| [`socialcrawl-youtube-marketing`](skills/socialcrawl-youtube-marketing/) | `youtube-marketing` | a keyword | the YouTube videos and Shorts breaking out on it against their channels' earlier uploads, with their lengths, titles and what the comments ask | 34 credits |
-| [`socialcrawl-linkedin-marketing`](skills/socialcrawl-linkedin-marketing/) | `linkedin-marketing` | a keyword | the LinkedIn posts breaking out on it against their authors' earlier posts on likes, the companies and members posting most, and what the comments ask | 48 credits |
-| [`socialcrawl-x-marketing`](skills/socialcrawl-x-marketing/) | `x-marketing` | a keyword | the X posts breaking out on it against their authors' earlier posts, who retweeted and quoted the top ones, which look boosted, and what the replies ask | 36 credits |
-| [`socialcrawl-competitor-research`](skills/socialcrawl-competitor-research/) | `competitor-research` | two to five brands | each brand's share of the posts read per platform, its best post against its author's usual reach, and what its audience asks and complains about | 48 credits |
-| [`socialcrawl-post-tracker`](skills/socialcrawl-post-tracker/) | `post-tracker` | a post link | its views, likes, comments and quotes now and at every later reading, against its author's usual reach, with a chart | 2 to 5 credits, then 1 a reading |
-| [`socialcrawl-video-teardown`](skills/socialcrawl-video-teardown/) | `video-teardown` | a video link | how it did against its creator's earlier videos, a storyboard of what is on screen and said, its words, sound and comments | 7 to 29 credits, by platform |
-| [`socialcrawl-reddit-marketing`](skills/socialcrawl-reddit-marketing/) | `reddit-marketing` | a keyword | the threads that beat their community, what people ask, each community's rule on promotion, and where a disclosed reply would help | 28 credits |
-| [`socialcrawl-teardown`](skills/socialcrawl-teardown/) | `social-teardown` | an account, or several handles of one brand | the posts that broke out against its own, what its top posts share, its launches, who carried them, what people ask, and where it sends people | 74 credits |
-
-Each cost was measured on 27/11/2026 with nothing cached; each skill's page gives the input and the request ids. `--deep` reads more and costs more, and the run says how much before it starts.
-
-## What you get back
-
-Every card below comes from a real run on 27/11/2026. Click one for its full report.
-
-<table>
-<tr>
-<td width="50%" valign="top"><a href="skills/socialcrawl-viral/examples/report.md"><img src="skills/socialcrawl-viral/examples/card.svg" alt="social-viral card"></a><br><b>social-viral</b> "AI coding tools": 11 posts broke out at 3x their author's usual reach, on 5 platforms. The largest, on X, at 48.1x.</td>
-<td width="50%" valign="top"><a href="skills/socialcrawl-pulse/examples/report.md"><img src="skills/socialcrawl-pulse/examples/card.svg" alt="social-pulse card"></a><br><b>social-pulse</b> "Notion": 67 on-topic posts this week, up 34%, and 68% positive against 41% the week before.</td>
-</tr>
-<tr>
-<td valign="top"><a href="skills/socialcrawl-presence/examples/report.md"><img src="skills/socialcrawl-presence/examples/card.svg" alt="social-presence card"></a><br><b>social-presence</b> "Linear": 2 accounts confirmed by a link, on LinkedIn and X, and 1 judged the same without one.</td>
-<td valign="top"><a href="skills/socialcrawl-competitor-research/examples/report.md"><img src="skills/socialcrawl-competitor-research/examples/card.svg" alt="competitor-research card"></a><br><b>competitor-research</b> "Supabase, Firebase, Neon": Supabase had the most posts on 3 of 4 platforms, and the largest break-out, 104x its community's usual score on Reddit.</td>
-</tr>
-<tr>
-<td valign="top"><a href="skills/socialcrawl-tiktok-marketing/examples/report.md"><img src="skills/socialcrawl-tiktok-marketing/examples/card.svg" alt="tiktok-marketing card"></a><br><b>tiktok-marketing</b> "AI coding tools": all 6 videos it could measure broke out, the largest at 498x its creator's usual views.</td>
-<td valign="top"><a href="skills/socialcrawl-instagram-marketing/examples/report.md"><img src="skills/socialcrawl-instagram-marketing/examples/card.svg" alt="instagram-marketing card"></a><br><b>instagram-marketing</b> "AI coding tools": all 5 reels it could measure broke out, the largest at 53x its creator's usual views.</td>
-</tr>
-<tr>
-<td valign="top"><a href="skills/socialcrawl-youtube-marketing/examples/report.md"><img src="skills/socialcrawl-youtube-marketing/examples/card.svg" alt="youtube-marketing card"></a><br><b>youtube-marketing</b> "AI coding tools": 8 of 12 measured videos broke out, the largest at 394x its channel's usual views.</td>
-<td valign="top"><a href="skills/socialcrawl-x-marketing/examples/report.md"><img src="skills/socialcrawl-x-marketing/examples/card.svg" alt="x-marketing card"></a><br><b>x-marketing</b> "AI coding tools": 5 of 11 measured posts broke out, the largest at 8x its author's usual views.</td>
-</tr>
-<tr>
-<td valign="top"><a href="skills/socialcrawl-linkedin-marketing/examples/report.md"><img src="skills/socialcrawl-linkedin-marketing/examples/card.svg" alt="linkedin-marketing card"></a><br><b>linkedin-marketing</b> "AI coding tools": 1 post broke out at 4.3x its author's usual likes, and 9 of the 51 comments read are phrased as questions.</td>
-<td valign="top"><a href="skills/socialcrawl-post-tracker/examples/report.md"><img src="skills/socialcrawl-post-tracker/examples/card.svg" alt="post-tracker card"></a><br><b>post-tracker</b> on an IBM Technology video: 19x its channel's usual views, gaining about 3,181 views an hour.</td>
-</tr>
-<tr>
-<td valign="top"><a href="skills/socialcrawl-video-teardown/examples/report.md"><img src="skills/socialcrawl-video-teardown/examples/card.svg" alt="video-teardown card"></a><br><b>video-teardown</b> on an Instagram reel: 54x its creator's usual views, with a storyboard of what is on screen second by second.</td>
-<td valign="top"><a href="skills/socialcrawl-teardown/examples/report.md"><img src="skills/socialcrawl-teardown/examples/card.svg" alt="social-teardown card"></a><br><b>social-teardown</b> "@notionhq": 5 of its 60 own posts broke out, the largest at 34.7x its usual views, and together they carry 48% of the views.</td>
-</tr>
-<tr>
-<td valign="top"><a href="skills/socialcrawl-reddit-marketing/examples/report.md"><img src="skills/socialcrawl-reddit-marketing/examples/card.svg" alt="reddit-marketing card"></a><br><b>reddit-marketing</b> "headless CMS": no thread beat its community's usual top post 3 times over, the closest at 2.67x in r/nextjs, and 9 of 33 threads asked for a recommendation.</td>
-</tr>
-</table>
-
-## Install
+<details>
+<summary><b>Other ways to install</b></summary>
 
 | You want | Run |
 | --- | --- |
-| Every skill, in the agents you pick | `npx skills add socialcrawl/workflows` |
+| The skills only, choosing agents in a picker | `npx skills add socialcrawl/workflows` |
+| Every skill in every agent, no questions (scripts, CI, agents) | `npx skills add socialcrawl/workflows --skill '*' --agent '*' -g -y` |
 | One skill | `npx skills add socialcrawl/workflows --skill socialcrawl-viral` |
-| Your key and the skills in one step | `npx -y socialcrawl@latest init` |
-| The Claude Code plugin | `/plugin marketplace add socialcrawl/workflows` |
+| This project only, not your whole machine | `npx -y socialcrawl@latest init --project` |
+| The Claude Code plugin | `/plugin marketplace add socialcrawl/workflows`<br>`/plugin install socialcrawl-workflows@socialcrawl-workflows` |
+| The newest versions | `npx skills update` |
 
-On its first run a skill asks for your email, never your key, and gives you a link and a 6-digit code to sign in. `npx skills update` brings the latest versions.
+Installed without `init`, a skill signs you in on its first run. It asks for your email and sends a link and a 6-digit code. It never asks you to paste a key into the chat.
 
-## Where each part lives
+</details>
 
-| Repository | What it is | Install |
+## Skills
+
+Every skill measures a post against its own author's earlier posts. A post "breaks out" when it reaches at least 3 times that author's usual reach, so a small creator's hit counts as much as a big brand's.
+
+Each skill's full name is `socialcrawl-<name>`, so you call viral with `/socialcrawl-viral`. If you're not sure which one fits, ask [`/socialcrawl-workflows`](skills/socialcrawl-workflows/) in plain words and it picks one for you.
+
+**Research a topic**
+
+| Skill | Try asking | You get |
 | --- | --- | --- |
-| [socialcrawl/workflows](https://github.com/socialcrawl/workflows) | These skills, one per research task, each named `socialcrawl-<task>` | `npx skills add socialcrawl/workflows` |
-| [socialcrawl/cli](https://github.com/socialcrawl/cli) | The `socialcrawl` command the skills run: the API calls, the scoring and the report | `npx -y socialcrawl@latest` |
-| [socialcrawl/skills](https://github.com/socialcrawl/skills) | The API skill, `socialcrawl`: raw data from any endpoint, one call at a time | `npx skills add socialcrawl/skills` |
-| [socialcrawl/mcp](https://github.com/socialcrawl/mcp) | The MCP server, for agents that call tools | see its README |
+| [**viral**](skills/socialcrawl-viral/) | what went viral about AI coding tools this week? | The posts that broke out on X, TikTok, Instagram, YouTube, Reddit and LinkedIn |
+| [**pulse**](skills/socialcrawl-pulse/) | what are people saying about Notion this week? | This week against last week: volume, sentiment, questions, complaints, people switching |
+| [**tiktok-marketing**](skills/socialcrawl-tiktok-marketing/) | what's working on TikTok for meal prep? | Break-out videos with their hooks, sounds, lengths and hashtags |
+| [**instagram-marketing**](skills/socialcrawl-instagram-marketing/) | which reels went viral about home workouts? | Break-out reels with their hooks, music and lengths |
+| [**youtube-marketing**](skills/socialcrawl-youtube-marketing/) | what titles work on YouTube for home espresso? | Break-out videos and Shorts, with their titles, lengths and opening lines |
+| [**linkedin-marketing**](skills/socialcrawl-linkedin-marketing/) | who posts most about vector databases on LinkedIn? | The posts that land, and the people and companies who post most about it |
+| [**x-marketing**](skills/socialcrawl-x-marketing/) | which tweets went viral about headless CMS? | Break-out posts, and the accounts that reposted and quoted them |
+| [**reddit-marketing**](skills/socialcrawl-reddit-marketing/) | where should I answer on Reddit about invoice software? | The top threads, what people ask, and each subreddit's rule on promotion |
 
-The workflow skills and the API skill install side by side. No two share a name, and CI fails a skill here whose name `socialcrawl/skills` or `socialcrawl/mcp` already uses.
+**Study a brand or an account**
+
+| Skill | Try asking | You get |
+| --- | --- | --- |
+| [**presence**](skills/socialcrawl-presence/) | where is Linear on social media? | Its accounts on six platforms, each marked confirmed or not, with how active it is |
+| [**competitor-research**](skills/socialcrawl-competitor-research/) | compare Supabase, Firebase and Neon on social | Share of voice on each platform, each brand's best post, what each audience complains about |
+| [**teardown**](skills/socialcrawl-teardown/) | teardown of `@notionhq` | Its playbook: what breaks out, what its top posts share, when it posts, who amplifies it |
+
+**Study one post**
+
+| Skill | Try asking | You get |
+| --- | --- | --- |
+| [**video-teardown**](skills/socialcrawl-video-teardown/) | why did this TikTok work? *(paste the link)* | A storyboard of what is on screen and said, second by second, with its sound and comments |
+| [**post-tracker**](skills/socialcrawl-post-tracker/) | is this video still growing? *(paste the link)* | Views, likes and comments at every reading, growth per hour, and a chart |
+
+Each skill's page has its options, a full example report and the exact command it runs.
+
+## Example runs
+
+Each card is the summary of a real run. Click one to read the full report.
+
+<table>
+<tr>
+<td width="50%" valign="top"><a href="skills/socialcrawl-viral/examples/report.md"><img src="skills/socialcrawl-viral/examples/card.svg" alt="social-viral card"></a><br><b>viral</b> · "AI coding tools"</td><td width="50%" valign="top"><a href="skills/socialcrawl-pulse/examples/report.md"><img src="skills/socialcrawl-pulse/examples/card.svg" alt="social-pulse card"></a><br><b>pulse</b> · "Notion"</td>
+</tr>
+<tr>
+<td width="50%" valign="top"><a href="skills/socialcrawl-competitor-research/examples/report.md"><img src="skills/socialcrawl-competitor-research/examples/card.svg" alt="competitor-research card"></a><br><b>competitor-research</b> · Supabase, Firebase, Neon</td><td width="50%" valign="top"><a href="skills/socialcrawl-teardown/examples/report.md"><img src="skills/socialcrawl-teardown/examples/card.svg" alt="social-teardown card"></a><br><b>teardown</b> · <code>@notionhq</code></td>
+</tr>
+</table>
+
+<details>
+<summary><b>9 more example runs</b></summary>
+
+<table>
+<tr>
+<td width="50%" valign="top"><a href="skills/socialcrawl-tiktok-marketing/examples/report.md"><img src="skills/socialcrawl-tiktok-marketing/examples/card.svg" alt="tiktok-marketing card"></a><br><b>tiktok-marketing</b> · "AI coding tools"</td><td width="50%" valign="top"><a href="skills/socialcrawl-video-teardown/examples/report.md"><img src="skills/socialcrawl-video-teardown/examples/card.svg" alt="video-teardown card"></a><br><b>video-teardown</b> · an Instagram reel</td>
+</tr>
+<tr>
+<td width="50%" valign="top"><a href="skills/socialcrawl-presence/examples/report.md"><img src="skills/socialcrawl-presence/examples/card.svg" alt="social-presence card"></a><br><b>presence</b> · "Linear"</td><td width="50%" valign="top"><a href="skills/socialcrawl-instagram-marketing/examples/report.md"><img src="skills/socialcrawl-instagram-marketing/examples/card.svg" alt="instagram-marketing card"></a><br><b>instagram-marketing</b> · "AI coding tools"</td>
+</tr>
+<tr>
+<td width="50%" valign="top"><a href="skills/socialcrawl-youtube-marketing/examples/report.md"><img src="skills/socialcrawl-youtube-marketing/examples/card.svg" alt="youtube-marketing card"></a><br><b>youtube-marketing</b> · "AI coding tools"</td><td width="50%" valign="top"><a href="skills/socialcrawl-x-marketing/examples/report.md"><img src="skills/socialcrawl-x-marketing/examples/card.svg" alt="x-marketing card"></a><br><b>x-marketing</b> · "AI coding tools"</td>
+</tr>
+<tr>
+<td width="50%" valign="top"><a href="skills/socialcrawl-linkedin-marketing/examples/report.md"><img src="skills/socialcrawl-linkedin-marketing/examples/card.svg" alt="linkedin-marketing card"></a><br><b>linkedin-marketing</b> · "AI coding tools"</td><td width="50%" valign="top"><a href="skills/socialcrawl-reddit-marketing/examples/report.md"><img src="skills/socialcrawl-reddit-marketing/examples/card.svg" alt="reddit-marketing card"></a><br><b>reddit-marketing</b> · "headless CMS"</td>
+</tr>
+<tr>
+<td width="50%" valign="top"><a href="skills/socialcrawl-post-tracker/examples/report.md"><img src="skills/socialcrawl-post-tracker/examples/card.svg" alt="post-tracker card"></a><br><b>post-tracker</b> · a YouTube video</td><td width="50%"></td>
+</tr>
+</table>
+
+</details>
+
+Every run writes a folder you keep:
+
+```text
+socialcrawl-runs/social-viral-ai-coding-tools-2026-11-27/
+├── report.html      the report with charts, one page, works offline
+├── report.md        the same report as text, for your agent or a doc
+├── card.svg         the summary card, like the ones above
+├── data/*.csv       every row the run read
+├── responses.jsonl  every API response, with its request id
+└── evidence.json    each claim and the requests behind it
+```
 
 ## How a run works
 
-Ask in plain words (`/socialcrawl-workflows what went viral in AI coding tools this week?`), or run one in a terminal:
+- A run prints its price, then runs, with no approval step. It never spends more than its budget or your balance. If your balance is short, it reads what the balance covers and says what it left out.
+- Each figure in the report links to the API request that produced it. A count the run could not read shows as unknown, never as zero.
+- Each skill also runs without an agent, as one command of the [SocialCrawl CLI](https://github.com/socialcrawl/cli):
 
-```bash
-npx -y socialcrawl@latest social-viral "AI coding tools"
-```
+  ```bash
+  npx -y socialcrawl@latest social-viral "AI coding tools"
+  ```
 
-The run prints its price, then runs, with no approval step. If your balance cannot cover all of it, it reads what the balance covers, says what it left out, and links to a top-up. Then it writes a run folder:
-
-| File | What is in it |
-| --- | --- |
-| `report.html` | The report with charts, one page, works offline |
-| `report.md` | The same report as text, for your agent or a doc |
-| `card.svg` | A 1200 × 675 card with the headline numbers, like the ones above |
-| `data/*.csv` | Every row it read, so you keep the raw data |
-| `responses.jsonl` | Every API response, with its request id |
-| `evidence.json` | Each claim and the requests behind it |
-
-Every number links back to the request that produced it, and the report has a section on what it could not read and why.
+  Add `--plan` for a free quote that spends nothing, or `--deep` to read more.
 
 ## What it never does
 
-- It never posts, likes, follows, comments or messages. It only reads public posts.
-- It never names an account under 10,000 followers, unless it is a company, a founder, a verified account or the one you asked about. It describes the account instead, and your own `data/` keeps every row.
-- It never takes your key in the chat, and never prints it.
-- It names no data supplier. Every number comes from the SocialCrawl API and carries its request id.
-- It never adds a number the run did not read. A count it could not read is shown as unknown, not zero.
+- Post, like, follow, comment or message. It only reads public posts.
+- Name an account under 10,000 followers, unless it is a company, a founder, a verified account or the one you asked about. It describes the account instead, and your `data/` folder keeps every row.
+- Take your key in the chat, or print it.
+- Add a number the run did not read.
+
+## The SocialCrawl family
+
+| Repository | What it is | Install |
+| --- | --- | --- |
+| **socialcrawl/workflows** | These skills: one finished research task each | `npx -y socialcrawl@latest init` |
+| [socialcrawl/cli](https://github.com/socialcrawl/cli) | The command the skills run: API calls, scoring and the report | `npx -y socialcrawl@latest` |
+| [socialcrawl/skills](https://github.com/socialcrawl/skills) | The API skill: raw data from any endpoint, one call at a time | `npx skills add socialcrawl/skills` |
+| [socialcrawl/mcp](https://github.com/socialcrawl/mcp) | The MCP server, for agents that call tools | see its README |
+
+The workflow skills and the API skill install side by side. No two share a name.
 
 ## Contributing
 
-See [CONTRIBUTING](https://github.com/socialcrawl/.github/blob/main/CONTRIBUTING.md). Each skill lives in `skills/socialcrawl-<task>/` with a `SKILL.md`, a `README.md` and an example run in `examples/`; `node scripts/check.mjs` checks them. The workflows run on the [SocialCrawl CLI](https://github.com/socialcrawl/cli), where their code and tests live.
+Each skill lives in `skills/socialcrawl-<task>/` with a `SKILL.md` for the agent, a `README.md` for people and a real run in `examples/`. Run `node --test scripts/check.test.mjs && node scripts/check.mjs` before you push. The workflow code and its tests live in [socialcrawl/cli](https://github.com/socialcrawl/cli). See [CONTRIBUTING](https://github.com/socialcrawl/.github/blob/main/CONTRIBUTING.md).
 
 ## Licence
 
